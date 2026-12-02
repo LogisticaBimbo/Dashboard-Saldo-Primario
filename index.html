@@ -504,7 +504,7 @@ const REMITOS_TABLADA_CIERRE = new Set([
   '00904670','00904671','00904672','00904673',
   '00904674','00904675','00904677','00904678'
 ]);
-const REMITOS_EXCLUIDOS = new Set(['00875145','00893432']);
+const REMITOS_EXCLUIDOS = new Set(['00875145']);
 function numeroGuia(remito){
   const t=String(remito||'').trim().toUpperCase();
   const parte=t.split('-')[0].replace(/\D/g,'');
@@ -547,6 +547,15 @@ function aplicarCorreccionesRemitosMC1(){
     delta('14117','031',corregir.fecha,3);
     corregir.ajuste_conciliatorio='CORR-DO-904672';
   }
+  // Santa Fe, 27/11: remito 00088446-FR1 registró 30 DO; reales 15.
+  const corregirSantaFe=DETALLE.find(m=>String(m.agencia)==='14127' &&
+    numeroGuia(m.remito)==='00088446' && m.fecha==='2026-11-27' &&
+    m.equipo==='031' && m.tipo==='egreso_planta');
+  if(corregirSantaFe && Number(corregirSantaFe.cantidad)===30){
+    corregirSantaFe.cantidad=15;
+    delta('14127','031','2026-11-27',-15);
+    corregirSantaFe.ajuste_conciliatorio='CORR-SFE-DO-88446';
+  }
   // MOVS está agregado por fecha, CeVe y equipo: aplicar deltas sin tocar otros registros.
   for(const [k,cambio] of saldos){
     if(!cambio) continue;
@@ -565,7 +574,7 @@ function aplicarCorreccionesRemitosMC1(){
     }else{
       const m=candidatos[0];
       if(m){m.egresos_planta=(Number(m.egresos_planta)||0)+cambio;m.saldo_bruto=(Number(m.egresos_planta)||0)-(Number(m.ingresos_planta)||0);}
-      else MOVS.push({agencia:ag,ceve:'Tablada',fecha,equipo:eq,ingresos_planta:0,egresos_planta:cambio,saldo_bruto:cambio,fuente:'reclasificacion_cierre'});
+      else MOVS.push({agencia:ag,ceve:ag==='14127'?'Santa Fe':'Tablada',fecha,equipo:eq,ingresos_planta:0,egresos_planta:cambio,saldo_bruto:cambio,fuente:'reclasificacion_cierre'});
     }
   }
   console.log('MC1 corregido: remitos reclasificados',new Set(reclasificados.map(m=>m.remito)).size,
