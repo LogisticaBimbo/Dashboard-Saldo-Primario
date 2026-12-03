@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-02T08:31:31",
-  "total_registros": 8366,
+  "actualizado": "2026-12-03T10:38:59",
+  "total_registros": 8391,
   "movimientos": [
     {
       "agencia": "14120",
@@ -75295,6 +75295,231 @@
       "ingresos_planta": 7,
       "egresos_planta": 4,
       "saldo_bruto": -3
+    },
+    {
+      "agencia": "14118",
+      "ceve": "Bahía Blanca",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 3837,
+      "egresos_planta": 900,
+      "saldo_bruto": -2937
+    },
+    {
+      "agencia": "14118",
+      "ceve": "Bahía Blanca",
+      "fecha": "2026-12-02",
+      "equipo": "031",
+      "ingresos_planta": 123,
+      "egresos_planta": 55,
+      "saldo_bruto": -68
+    },
+    {
+      "agencia": "14118",
+      "ceve": "Bahía Blanca",
+      "fecha": "2026-12-02",
+      "equipo": "132",
+      "ingresos_planta": 10,
+      "egresos_planta": 4,
+      "saldo_bruto": -6
+    },
+    {
+      "agencia": "14263",
+      "ceve": "Foráneos",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 9437,
+      "egresos_planta": 8358,
+      "saldo_bruto": -1079
+    },
+    {
+      "agencia": "14263",
+      "ceve": "Foráneos",
+      "fecha": "2026-12-02",
+      "equipo": "031",
+      "ingresos_planta": 301,
+      "egresos_planta": 239,
+      "saldo_bruto": -62
+    },
+    {
+      "agencia": "14263",
+      "ceve": "Foráneos",
+      "fecha": "2026-12-02",
+      "equipo": "132",
+      "ingresos_planta": 53,
+      "egresos_planta": 0,
+      "saldo_bruto": -53
+    },
+    {
+      "agencia": "14122",
+      "ceve": "Mar del Plata + ST",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 2916,
+      "egresos_planta": 3860,
+      "saldo_bruto": 944
+    },
+    {
+      "agencia": "14122",
+      "ceve": "Mar del Plata + ST",
+      "fecha": "2026-12-02",
+      "equipo": "031",
+      "ingresos_planta": 69,
+      "egresos_planta": 130,
+      "saldo_bruto": 61
+    },
+    {
+      "agencia": "14122",
+      "ceve": "Mar del Plata + ST",
+      "fecha": "2026-12-02",
+      "equipo": "132",
+      "ingresos_planta": 0,
+      "egresos_planta": 14,
+      "saldo_bruto": 14
+    },
+    {
+      "agencia": "14123",
+      "ceve": "Mendoza",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 1532,
+      "egresos_planta": 1800,
+      "saldo_bruto": 268
+    },
+    {
+      "agencia": "14123",
+      "ceve": "Mendoza",
+      "fecha": "2026-12-02",
+      "equipo": "031",
+      "ingresos_planta": 44,
+      "egresos_planta": 30,
+      "saldo_bruto": -14
+    },
+    {
+      "agencia": "14123",
+      "ceve": "Mendoza",
+      "fecha": "2026-12-02",
+      "equipo": "132",
+      "ingresos_planta": 2,
+      "egresos_planta": 24,
+      "saldo_bruto": 22
+    },
+    {
+      "agencia": "14125",
+      "ceve": "Rosario",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 0,
+      "egresos_planta": 1980,
+      "saldo_bruto": 1980
+    },
+    {
+      "agencia": "14125",
+      "ceve": "Rosario",
+      "fecha": "2026-12-02",
+      "equipo": "031",
+      "ingresos_planta": 40,
+      "egresos_planta": 33,
+      "saldo_bruto": -7
+    },
+    {
+      "agencia": "14125",
+      "ceve": "Rosario",
+      "fecha": "2026-12-02",
+      "equipo": "132",
+      "ingresos_planta": 2,
+      "egresos_planta": 0,
+      "saldo_bruto": -2
+    },
+    {
+      "agencia": "14127",
+      "ceve": "Santa Fe",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 2263,
+      "egresos_planta": 3600,
+      "saldo_bruto": 1337
+    },
+    {
+      "agencia": "14127",
+      "ceve": "Santa Fe",
+      "fecha": "2026-12-02",
+      "equipo": "031",
+      "ingresos_planta": 70,
+      "egresos_planta": 120,
+      "saldo_bruto": 50
+    },
+    {
+      "agencia": "14127",
+      "ceve": "Santa Fe",
+      "fecha": "2026-12-02",
+      "equipo": "132",
+      "ingresos_planta": 9,
+      "egresos_planta": 0,
+      "saldo_bruto": -9
+    },
+    {
+      "agencia": "14117",
+      "ceve": "Tablada",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 24975,
+      "egresos_planta": 22500,
+      "saldo_bruto": -2475
+    },
+    {
+      "agencia": "14117",
+      "ceve": "Tablada",
+      "fecha": "2026-12-02",
+      "equipo": "031",
+      "ingresos_planta": 822,
+      "egresos_planta": 520,
+      "saldo_bruto": -302
+    },
+    {
+      "agencia": "14117",
+      "ceve": "Tablada",
+      "fecha": "2026-12-02",
+      "equipo": "132",
+      "ingresos_planta": 28,
+      "egresos_planta": 0,
+      "saldo_bruto": -28
+    },
+    {
+      "agencia": "14272",
+      "ceve": "Tesei",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 5688,
+      "egresos_planta": 3645,
+      "saldo_bruto": -2043
+    },
+    {
+      "agencia": "14129",
+      "ceve": "Tucumán",
+      "fecha": "2026-12-02",
+      "equipo": "028",
+      "ingresos_planta": 2472,
+      "egresos_planta": 1260,
+      "saldo_bruto": -1212
+    },
+    {
+      "agencia": "14129",
+      "ceve": "Tucumán",
+      "fecha": "2026-12-02",
+      "equipo": "031",
+      "ingresos_planta": 76,
+      "egresos_planta": 21,
+      "saldo_bruto": -55
+    },
+    {
+      "agencia": "14129",
+      "ceve": "Tucumán",
+      "fecha": "2026-12-02",
+      "equipo": "132",
+      "ingresos_planta": 4,
+      "egresos_planta": 0,
+      "saldo_bruto": -4
     }
   ]
 }
