@@ -561,6 +561,21 @@ function aplicarCorreccionesRemitosMC1(){
       delta('14127','031','2026-11-27',15-totalOriginal);
     }
   }
+  // Santa Fe, 28/11: remito 00088538-FR1. BG 1440, DO 84, PAL 33.
+  // Ajustar por equipo y por diferencia real, sin crear una remisión adicional.
+  const valores88538={'028':1440,'031':84,'132':33};
+  Object.entries(valores88538).forEach(([eq,correcto])=>{
+    const registros=DETALLE.filter(m=>String(m.agencia)==='14127' &&
+      numeroGuia(m.remito)==='00088538' && m.fecha==='2026-11-28' &&
+      m.equipo===eq && m.tipo==='egreso_planta');
+    if(!registros.length) return;
+    const actual=registros.reduce((n,m)=>n+(Number(m.cantidad)||0),0);
+    if(actual===correcto) return;
+    registros[0].cantidad=correcto;
+    registros[0].ajuste_conciliatorio='CORR-SFE-88538';
+    registros.slice(1).forEach(m=>{m.cantidad=0;m.ajuste_conciliatorio='CORR-SFE-88538';});
+    delta('14127',eq,'2026-11-28',correcto-actual);
+  });
   // Tucumán: los remitos del 03/12 reemplazan remisiones manuales
   // efectuadas el 02/11 y 09/11. Conservar el corte operativo de noviembre.
   const remitosSistemaTucuman={
@@ -899,6 +914,25 @@ try {
     }))
   };
 
+  // Corrección visual del conteo histórico, sin alterar Supabase.
+  // Santa Fe, 25/11: carga de las 15:09, BG 2063 y DO 208.
+  // Se corrige solo el registro de esa fecha/hora (no los posteriores).
+  const sfe25=(STOCK.registros_diarios||[]).filter(r=>
+    String(r.agencia)==='14127' && r.fecha==='2026-11-25');
+  const objetivo25=sfe25.find(r=>{
+    if(!r.timestamp) return false;
+    const hora=new Date(r.timestamp).toLocaleTimeString('es-AR',{
+      timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit',hour12:false
+    });
+    return hora==='15:09';
+  });
+  // Respaldo solo cuando el registro del 25/11 es inequívoco por valores.
+  const stockCorregir=objetivo25||sfe25.find(r=>r.BG===3138 && r.DO===207);
+  if(stockCorregir){
+    stockCorregir.BG=2063;
+    stockCorregir.DO=208;
+    stockCorregir.observaciones=((stockCorregir.observaciones||'')+' | Ajuste conciliatorio 25/11: BG 2063, DO 208 (correo de Santa Fe)').trim();
+  }
   console.log(
     'Stock cargado desde Supabase:',
     STOCK.registros_diarios.length
