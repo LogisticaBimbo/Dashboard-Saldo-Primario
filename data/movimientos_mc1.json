@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T10:37:43",
+  "actualizado": "2026-12-24T14:33:46",
   "total_registros": 8939,
   "movimientos": [
     {
@@ -77254,9 +77254,9 @@
       "ceve": "Santa Fe",
       "fecha": "2026-12-10",
       "equipo": "028",
-      "ingresos_planta": 2158,
+      "ingresos_planta": 2175,
       "egresos_planta": 2820,
-      "saldo_bruto": 662
+      "saldo_bruto": 645
     },
     {
       "agencia": "14127",
